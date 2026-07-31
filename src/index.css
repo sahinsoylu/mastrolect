@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ---------- Light, airy canvas + blue / navy / periwinkle accents ---------- */
+  --color-cream: #edf1fb;      /* page background (cool off-white) */
+  --color-sand: #dfe7f6;       /* deeper cool sections */
+  --color-paper: #ffffff;      /* cards */
+  --color-ink: #0b1b3f;        /* navy headings / strong text */
+  --color-ink2: #59668a;       /* body text (slate-navy) */
+  --color-line: #d7e0f0;       /* hairlines */
+
+  --color-mint: #2f6bf6;       /* PRIMARY BLUE */
+  --color-mintdeep: #1e4fce;   /* deep blue (text on blue / hover) */
+  --color-mintsoft: #e0e9fd;   /* blue tint */
+  --color-coral: #0e1e45;      /* NAVY (lacivert) */
+  --color-coraldeep: #1e4fce;  /* blue-deep */
+  --color-coralsoft: #dae5fa;
+  --color-amber: #4fa3f7;      /* sky-blue (lighter accent) */
+  --color-ambersoft: #e2ecfd;
+  --color-peri: #7b86f5;       /* PERIWINKLE */
+  --color-perisoft: #e6e7fe;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink2);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(47, 107, 246, 0.2);
+    color: #0b1b3f;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #dfe7f6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #b9c6e4;
+    border-radius: 999px;
+    border: 3px solid #dfe7f6;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2f6bf6;
+  }
+}
+
+/* ---------- Surfaces (solid, soft shadows — no blurry glass) ---------- */
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+}
+.shadow-soft {
+  box-shadow: 0 14px 34px -22px rgba(11, 27, 63, 0.28);
+}
+.shadow-soft-lg {
+  box-shadow: 0 34px 70px -34px rgba(11, 27, 63, 0.38);
+}
+.shadow-lift {
+  box-shadow: 0 22px 48px -26px rgba(11, 27, 63, 0.42);
+}
+
+/* ---------- Gradient accents ---------- */
+.text-gradient {
+  background: linear-gradient(100deg, #1e4fce 0%, #2f6bf6 50%, #6e7bf5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* blue mark for emphasis words */
+.mark {
+  color: #1e4fce;
+  background-image: linear-gradient(transparent 62%, rgba(47, 107, 246, 0.22) 0);
+  background-size: 100% 100%;
+}
+
+/* primary CTA — blue -> periwinkle gradient */
+.btn-gradient {
+  background: linear-gradient(120deg, #2f6bf6 0%, #5b6bf2 52%, #7b86f5 100%);
+  color: #fff;
+}
+
+/* ---------- Background helpers ---------- */
+.bg-dots {
+  background-image: radial-gradient(rgba(11, 27, 63, 0.12) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+@keyframes aurora {
+  0% { transform: translate3d(-6%, -3%, 0) scale(1); }
+  50% { transform: translate3d(6%, 4%, 0) scale(1.18); }
+  100% { transform: translate3d(-6%, -3%, 0) scale(1); }
+}
+.animate-aurora {
+  animation: aurora 20s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(47, 107, 246, 0.5); }
+  70% { box-shadow: 0 0 0 11px rgba(47, 107, 246, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(47, 107, 246, 0); }
+}
+.animate-pulseDot {
+  animation: pulseDot 2.2s ease-out infinite;
+}
+
+@keyframes ringPing {
+  0% { transform: scale(0.6); opacity: 0.85; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.ring-ping {
+  animation: ringPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
